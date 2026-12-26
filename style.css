@@ -183,6 +183,8 @@ nav .contactLink{font-size:.96rem;font-weight:700;white-space:nowrap}
 .footLinks .contactLink{color:#ff85bb}
 #contactForm{padding-top:2px}
 #contactForm .contactIntro{margin:0 0 18px;color:#d5ccd9;line-height:1.4}
+#contactForm .contactIntro a{display:block;width:fit-content;max-width:100%;margin-top:6px;overflow-wrap:anywhere;font-weight:700}
+#contactForm .delivery{overflow-wrap:anywhere}
 #contactForm label{display:block;margin-top:14px;font-size:.9rem;font-weight:700}
 #contactForm small{color:#bfb4c6;font-weight:400}
 .contactRow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:12px}
@@ -193,6 +195,7 @@ nav .contactLink{font-size:.96rem;font-weight:700;white-space:nowrap}
 .msgSize{text-align:right;color:var(--muted);font-size:.78rem;margin:6px 0 12px}
 .delivery{color:#d8c7db;line-height:1.4;font-size:.88rem}
 #sheet #contactForm .actions{flex-wrap:wrap;gap:8px}
+#sheet #contactForm .actions .btn{flex:1 1 auto}
 @media(min-width:746px) and (max-width:1030px){nav{gap:14px}nav a,nav .contactLink{font-size:.87rem}.utilities{gap:3px}.bar .saved{padding-inline:11px}}
 @media(min-width:746px) and (max-width:815px){nav{gap:13px}nav a,nav .contactLink{font-size:.8rem}.bar .saved span{display:none}.bar .saved{padding-inline:8px}}
 @media(max-width:525px){.contactRow{grid-template-columns:1fr;gap:14px}.footLinks{gap:12px}#sheet #contactForm .actions .btn{padding-inline:10px}}

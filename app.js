@@ -344,12 +344,11 @@ function filters(){
  <div class="actions"><button type="button" class="btn" id="clearFilters">Reset</button><button class="btn dark">Apply filters</button></div></form>`)
  $('#choices').onsubmit=e=>{e.preventDefault();artist=$('#choose').value;category=$('#cats .on').dataset.cat;sort=$('#order').value;sheet.close();render()}
 }
-// Keep the recipient unset until the owner approves publishing it.
-const contactAddress=''
+const contactAddress='speedcentel@gmail.com'
 function contactSheet(){
- const available=Boolean(contactAddress)
  showSheet('Contact Me',`<form id="contactForm">
-  <p class="contactIntro">Have a clip to share, a credit to fix or a question about the archive?</p>
+  <p class="contactIntro">Have a clip to share, a credit to fix or a question about the archive?
+   <a href="mailto:${contactAddress}">${contactAddress}</a></p>
   <div class="contactRow">
    <label>Your name <small>(optional)</small><input id="sender" autocomplete="name" maxlength="70" placeholder="Name"></label>
    <label>Email <small>(optional)</small><input id="replyEmail" type="email" inputmode="email" autocomplete="email" maxlength="140" placeholder="Email for replies"></label>
@@ -357,8 +356,11 @@ function contactSheet(){
   <label>Subject<input id="subject" required maxlength="100" placeholder="What’s this about?"></label>
   <label>Message<textarea id="message" required rows="5" maxlength="1200" placeholder="Include the original link for a submission or correction."></textarea></label>
   <div class="msgSize" id="messageSize">0 / 1,200</div>
-  <div class="delivery" id="delivery" role="status">${available?'Opens your email app. Review the draft there before sending.':'Email delivery isn’t connected yet. You can copy your draft here. Nothing is sent.'}</div>
-  <div class="actions"><button class="btn ${available?'':'dark'}" type="submit" value="copy">Copy message</button>${available?'<button class="btn dark" type="submit" value="email">Open email app</button>':''}</div>
+  <div class="delivery" id="delivery" role="status">Review and send the draft from your email app. You can also copy it into webmail.</div>
+  <div class="actions">
+   <button class="btn dark" type="submit" value="email">Open email app</button>
+   <button class="btn" type="submit" value="copy">Copy message</button>
+  </div>
  </form>`)
  const form=$('#contactForm'),msg=$('#message'),subject=$('#subject'),status=$('#delivery')
  msg.oninput=()=>{$('#messageSize').textContent=msg.value.length+' / 1,200';msg.setCustomValidity('')}
@@ -371,9 +373,10 @@ function contactSheet(){
   const title='[IShowKpop] '+subject.value.trim()
   const signature=[$('#sender').value.trim(),$('#replyEmail').value.trim()].filter(Boolean).join(' · ')
   const body=[msg.value.trim(),signature].filter(Boolean).join('\n\n')
-  if(available&&e.submitter?.value==='email'){
-   const link='mailto:'+contactAddress+'?subject='+encodeURIComponent(title)+'&body='+encodeURIComponent(body)
-   status.textContent='Send the draft in your email app. If it didn’t open, use Copy message.'
+  if(e.submitter?.value!=='copy'){
+   const mailBody=body.replace(/\r?\n/g,'\r\n')
+   const link='mailto:'+contactAddress+'?subject='+encodeURIComponent(title)+'&body='+encodeURIComponent(mailBody)
+   status.textContent='If your email app didn’t open, copy the message and email it to '+contactAddress+'.'
    window.location.href=link
    return
   }
