@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+<defs>
+  <path id="h" d="M127 57C100 4 20 14 7 78C-6 139 57 195 112 228Q128 238 144 228C199 195 262 139 249 78C236 14 156 4 129 57Q128 59 127 57Z"/>
+  <clipPath id="cut"><use href="#h"/></clipPath>
+  <linearGradient id="edge" x2=".18" y2="1">
+    <stop stop-color="#a80045"/><stop offset=".16" stop-color="#ff4f9c"/><stop offset=".39" stop-color="#ffb4ec"/><stop offset=".52" stop-color="#ff2b91"/><stop offset=".82" stop-color="#970047"/><stop offset=".94" stop-color="#bc1e80"/><stop offset="1" stop-color="#ff73ce"/>
+  </linearGradient>
+  <radialGradient id="pink" cx=".45" cy=".33" r=".71" fx=".37" fy=".26">
+    <stop stop-color="#ff93cc"/><stop offset=".32" stop-color="#ff419d"/><stop offset=".63" stop-color="#ff0071"/><stop offset=".85" stop-color="#cc004e"/><stop offset="1" stop-color="#790049"/>
+  </radialGradient>
+  <radialGradient id="lobe" cx=".45" cy=".39" r=".5">
+    <stop stop-color="#ffd2ed"/><stop offset=".37" stop-color="#ff73b3"/><stop offset=".66" stop-color="#ff3187"/><stop offset="1" stop-color="#ff247a" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="pearl" x2=".7" y2=".7">
+    <stop stop-color="#fffee9"/><stop offset=".26" stop-color="#fff"/><stop offset=".58" stop-color="#fff4fb"/><stop offset=".8" stop-color="#ebcdff"/><stop offset="1" stop-color="#ff9ed0" stop-opacity=".1"/>
+  </linearGradient>
+  <linearGradient id="rim" x2=".18" y2="1">
+    <stop stop-color="white"/><stop offset=".2" stop-color="#ffe6eb"/><stop offset=".33" stop-color="#ffb3dd"/><stop offset=".49" stop-color="#e6deff"/><stop offset=".58" stop-color="#ac70ff"/><stop offset=".76" stop-color="#ff80d4"/><stop offset=".9" stop-color="#ffcff8"/><stop offset="1" stop-color="white"/>
+  </linearGradient>
+  <filter id="air" x="-.4" y="-.5" width="1.8" height="2"><feGaussianBlur stdDeviation="6"/></filter>
+  <filter id="mist" x="-.4" y="-.6" width="1.8" height="2.2"><feGaussianBlur stdDeviation="2.2"/></filter>
+</defs>
+<use href="#h" fill="url(#edge)"/>
+<g clip-path="url(#cut)">
+  <use href="#h" fill="url(#pink)" transform="translate(128 120) scale(.974 .973) translate(-128 -120)"/>
+  <ellipse cx="75" cy="88" rx="66" ry="64" fill="url(#lobe)"/>
+  <ellipse cx="186" cy="90" rx="64" ry="68" fill="url(#lobe)"/>
+  <g filter="url(#air)">
+    <path fill="#af003c" d="M84 23Q123 47 128 96Q136 47 171 20Z"/>
+    <path fill="#870038" opacity=".72" d="M6 93Q32 161 115 209Q128 219 141 210Q224 160 247 93C246 146 194 199 129 234C65 197 11 147 6 93"/>
+    <path fill="#ff87cf" d="M10 84Q21 124 42 139L25 132ZM244 62Q259 100 216 149Q235 115 244 62"/>
+    <path fill="#ff7bd0" opacity=".8" d="M41 112Q91 146 180 108Q136 149 64 141Z"/>
+    <path fill="#fff0ff" d="M15 95C13 45 64 7 101 44Q46 33 15 95M139 74Q172 12 224 49Q176 36 139 74"/>
+  </g>
+  <g filter="url(#mist)">
+    <path fill="#fff2ff" opacity=".6" d="M10 98C0 28 92 1 119 57C74 2 12 47 10 98M135 58C189-16 264 59 244 106C253 38 185 6 135 58"/>
+    <path fill="url(#rim)" d="M8 93C11 150 94 224 128 231C170 219 251 142 248 93C239 140 168 210 128 222C88 209 16 141 8 93"/>
+    <path fill="#ff84d5" d="M239 75Q253 92 218 147Q235 103 239 75"/>
+    <path fill="#fff" opacity=".68" d="M128 60Q134 48 143 42Q133 55 129 76Z"/>
+    <path fill="#fff7ff" opacity=".46" d="M29 140Q42 166 108 205Q49 163 29 140"/>
+  </g>
+  <path fill="url(#pearl)" d="M21 86C18 72 34 43 60 38Q78 34 83 42C85 49 67 49 53 59C36 69 28 95 21 86"/>
+  <path fill="url(#pearl)" d="M151 64C151 52 175 31 199 38C217 43 216 56 201 54C164 47 152 74 151 64"/>
+  <path fill="white" opacity=".84" d="M24 65Q39 32 74 30Q41 35 24 65M165 34Q192 19 217 39Q193 22 165 34"/>
+  <ellipse cx="18" cy="98" rx="2.8" ry="6.5" fill="#fffbff" opacity=".7"/>
+  <ellipse cx="222" cy="58" rx="6" ry="3.5" transform="rotate(46 222 58)" fill="#fffaf9" opacity=".85"/>
+  <path fill="url(#rim)" d="M12 109C15 135 48 169 76 188C56 171 26 142 24 131Q20 129 12 109M244 92C245 121 214 157 181 186Q224 156 244 111ZM95 210Q124 235 145 221Q128 230 95 210"/>
+</g>
+</svg>
