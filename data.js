@@ -13,7 +13,7 @@ const GROUPS={"BTS": ["RM", "Jin", "SUGA", "j-hope", "Jimin", "V", "Jung Kook"],
       .sort((a,b) => b.date.localeCompare(a.date));
     if (!releases.length) return;
     const style = document.createElement('style');
-    style.textContent = '#new-kpop-releases{padding:28px 0 10px}#new-kpop-releases h2{margin:0 0 16px}#new-kpop-releases .release-list{display:grid;gap:14px}#new-kpop-releases .release-item{display:grid;grid-template-columns:minmax(0, .95fr) minmax(0, 1.05fr);align-items:center;gap:clamp(16px,3vw,38px);border:1px solid var(--border,#39363f);border-radius:20px;overflow:hidden;background:var(--panel,#17151c);padding:clamp(12px,2vw,20px);min-width:0}#new-kpop-releases .release-poster{aspect-ratio:16/9;width:100%;height:auto;object-fit:cover;border-radius:13px;background:#211d26;display:block}#new-kpop-releases .release-info{display:grid;justify-items:start;gap:12px;min-width:0;padding:4px 4px 4px 0}#new-kpop-releases .release-title{font:400 clamp(1.38rem,2.6vw,2.1rem)/1.16 var(--display,system-ui,sans-serif);letter-spacing:-.035em;overflow-wrap:anywhere}#new-kpop-releases .release-meta{color:var(--muted,#b8b1be);font-size:.87rem;line-height:1.4}#new-kpop-releases .release-description{line-height:1.5;color:var(--ink,#faf8fd);max-width:54ch}#new-kpop-releases .release-link{white-space:normal;text-align:center;max-width:100%}#new-kpop-releases .release-item.no-poster{grid-template-columns:minmax(0,1fr)}#new-kpop-releases[hidden]{display:none!important}@media(max-width:650px){#new-kpop-releases{padding:22px 0 4px}#new-kpop-releases .release-item{grid-template-columns:minmax(0,1fr);gap:13px;padding:12px}#new-kpop-releases .release-info{padding:4px 4px 8px;gap:10px}#new-kpop-releases .release-link{width:100%}}';
+    style.textContent = '#new-kpop-releases{padding:28px 0 10px}#new-kpop-releases h2{margin:0 0 16px}#new-kpop-releases .release-list{display:grid;gap:14px}#new-kpop-releases .release-item{display:grid;grid-template-columns:minmax(0, .95fr) minmax(0, 1.05fr);align-items:center;gap:clamp(16px,3vw,38px);border:1px solid var(--border,#39363f);border-radius:20px;overflow:hidden;background:var(--panel,#17151c);padding:clamp(12px,2vw,20px);min-width:0}#new-kpop-releases .release-player{display:block;position:relative;overflow:hidden;aspect-ratio:16/9;border-radius:13px;background:#211d26;isolation:isolate}#new-kpop-releases .release-poster{width:100%;height:100%;object-fit:cover;display:block;transition:transform .25s ease}#new-kpop-releases .release-player:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0a060d66,transparent 75%);pointer-events:none}#new-kpop-releases .release-play{position:absolute;z-index:1;inset:0;margin:auto;display:grid;place-items:center;width:72px;height:51px;border-radius:15px;background:#ed1234;color:white;box-shadow:0 5px 22px #0009;font:700 25px/1 system-ui,sans-serif;transition:transform .2s ease}#new-kpop-releases .release-player:hover .release-play,#new-kpop-releases .release-player:focus-visible .release-play{transform:scale(1.08)}#new-kpop-releases .release-player:hover .release-poster{transform:scale(1.025)}#new-kpop-releases .release-player:focus-visible{outline:3px solid var(--pink,#ff65ad);outline-offset:3px}@media(prefers-reduced-motion:reduce){#new-kpop-releases .release-player *{transition:none!important;transform:none!important}}#new-kpop-releases .release-info{display:grid;justify-items:start;gap:12px;min-width:0;padding:4px 4px 4px 0}#new-kpop-releases .release-title{font:400 clamp(1.38rem,2.6vw,2.1rem)/1.16 var(--display,system-ui,sans-serif);letter-spacing:-.035em;overflow-wrap:anywhere}#new-kpop-releases .release-meta{color:var(--muted,#b8b1be);font-size:.87rem;line-height:1.4}#new-kpop-releases .release-description{line-height:1.5;color:var(--ink,#faf8fd);max-width:54ch}#new-kpop-releases .release-link{white-space:normal;text-align:center;max-width:100%}#new-kpop-releases .release-item.no-poster{grid-template-columns:minmax(0,1fr)}#new-kpop-releases[hidden]{display:none!important}@media(max-width:650px){#new-kpop-releases{padding:22px 0 4px}#new-kpop-releases .release-item{grid-template-columns:minmax(0,1fr);gap:13px;padding:12px}#new-kpop-releases .release-info{padding:4px 4px 8px;gap:10px}#new-kpop-releases .release-link{width:100%}}';
     document.head.append(style);
     const section = document.createElement('section');
     section.id = 'new-kpop-releases';
@@ -27,14 +27,25 @@ const GROUPS={"BTS": ["RM", "Jin", "SUGA", "j-hope", "Jimin", "V", "Jung Kook"],
     for (const m of releases) {
       const entry = document.createElement('article');
       entry.className = 'release-item';
+      const player = document.createElement('a');
+      player.className = 'release-player';
+      player.href = m.url;
+      player.target = '_blank';
+      player.rel = 'noopener noreferrer';
+      player.setAttribute('aria-label', 'Watch ' + m.title + ' on YouTube (opens in new tab)');
       const poster = document.createElement('img');
       poster.className = 'release-poster';
       poster.alt = '';
       poster.decoding = 'async';
       poster.addEventListener('error', () => {
         entry.classList.add('no-poster');
-        poster.remove();
+        player.remove();
       }, {once:true});
+      const play = document.createElement('span');
+      play.className = 'release-play';
+      play.setAttribute('aria-hidden','true');
+      play.textContent = '▶';
+      player.append(poster,play);
       poster.src = m.img;
       const info = document.createElement('div');
       info.className = 'release-info';
@@ -54,9 +65,9 @@ const GROUPS={"BTS": ["RM", "Jin", "SUGA", "j-hope", "Jimin", "V", "Jung Kook"],
       link.href = m.url;
       link.target = '_blank';
       link.rel = 'noopener noreferrer';
-      link.textContent = 'Watch performance on YouTube';
+      link.textContent = 'Watch official video on YouTube';
       info.append(title,meta,caption,link);
-      entry.append(poster,info);
+      entry.append(player,info);
       list.append(entry);
     }
     section.append(heading,list);
